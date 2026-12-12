@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Возможности — MAKO Guard</title>
+  <meta name="description" content="Модерация текста, OCR, голос, security, AI и admin review в одном боте." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="assets/logo-icon.png" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-icon.png" alt="MAKO Guard" />
+        <div>MAKO<small>GUARD</small></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a class="active" href="features.html">Возможности</a></li>
+        <li><a href="pricing.html">Тарифы</a></li>
+        <li><a href="how.html">Как работает</a></li>
+        <li><a href="reviews.html">Отзывы</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <a class="btn btn-primary" href="https://t.me/" target="_blank" rel="noopener">Открыть в Telegram</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-hero">
+      <h1>Возможности</h1>
+      <p>Полный контур модерации: от локальных стоп-слов до AI и ручного решения админа.</p>
+    </div>
+
+    <section>
+      <div class="container cards">
+        <article class="card">
+          <div class="icon">📝</div>
+          <h3>Текст и обходы</h3>
+          <p>Стоп-слова RU/EN, маскировка символами, разделители, fuzzy для коротких форм, отдельные hard-block оскорбления.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🙈</div>
+          <h3>Скрытие входов/выходов</h3>
+          <p>Системные сообщения о вступлении и выходе участников удаляются до основной модерации.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🖼</div>
+          <h3>OCR изображений</h3>
+          <p>EasyOCR, агрессивный режим и кропы для мемов. Кэш по file_unique_id.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎞</div>
+          <h3>GIF / Animation / Video</h3>
+          <p>Единый pipeline кадров, ffmpeg и OpenCV fallback, проверка жеста 🖕.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🎤</div>
+          <h3>Голос и кружки</h3>
+          <p>Локальный faster-whisper, повторный проход, smart/fuzzy для ошибок STT.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🔗</div>
+          <h3>URL Security</h3>
+          <p>Phishing-признаки, shorteners, punycode, IP, brand impersonation, кнопки с URL.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🔐</div>
+          <h3>Leak Scanner</h3>
+          <p>Токены ботов, API-ключи, JWT, SSH, connection strings — локально, без отправки в AI.</p>
+        </article>
+        <article class="card">
+          <div class="icon">🤖</div>
+          <h3>AI-антиспам</h3>
+          <p>Категории spam / toxic / phishing / scam / social engineering / anti_competitor с порогом confidence.</p>
+        </article>
+        <article class="card">
+          <div class="icon">📬</div>
+          <h3>Admin Review</h3>
+          <p>Подозрительное в ЛС админу: «Удалить» / «Оставить», без гонки при двойном нажатии.</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚡</div>
+          <h3>Flood / дубли</h3>
+          <p>Локальный антифлуд и повтор сообщений/ссылок по окну времени.</p>
+        </article>
+        <article class="card">
+          <div class="icon">✅</div>
+          <h3>Whitelist / Trusted</h3>
+          <p>Домены и пользователи, которых бот не трогает. Настройки на группу в SQLite.</p>
+        </article>
+        <article class="card">
+          <div class="icon">💬</div>
+          <h3>Эфемерные предупреждения</h3>
+          <p>После удаления нарушитель видит предупреждение в группе; остальные — нет.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© 2026 MAKO Guard</div>
+      <div class="footer-links">
+        <a href="pricing.html">Тарифы</a>
+        <a href="how.html">Как работает</a>
+        <a href="faq.html">FAQ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

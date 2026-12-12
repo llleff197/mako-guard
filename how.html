@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Как работает — MAKO Guard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="assets/logo-icon.png" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-icon.png" alt="MAKO Guard" />
+        <div>MAKO<small>GUARD</small></div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="features.html">Возможности</a></li>
+        <li><a href="pricing.html">Тарифы</a></li>
+        <li><a class="active" href="how.html">Как работает</a></li>
+        <li><a href="reviews.html">Отзывы</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+      <a class="btn btn-primary" href="https://t.me/" target="_blank" rel="noopener">Открыть в Telegram</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container page-hero">
+      <h1>Как подключить</h1>
+      <p>Три шага — и бот начинает следить за группой.</p>
+    </div>
+
+    <section>
+      <div class="container steps">
+        <article class="step">
+          <h3>Откройте бота</h3>
+          <p>В Telegram нажмите Start у MAKO Guard. Откроется меню «Мои группы» и продукты.</p>
+        </article>
+        <article class="step">
+          <h3>Добавьте в группу</h3>
+          <p>Сделайте бота администратором с правами на удаление сообщений (и при необходимости — на ограничение пользователей).</p>
+        </article>
+        <article class="step">
+          <h3>Назначьте Security-админа</h3>
+          <p>В группе выполните <code>/security_admin</code>. Подозрительные кейсы будут приходить вам в ЛС.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Порядок проверки сообщения</h2>
+        <p class="section-sub">Сначала дешёвые локальные фильтры, потом security, затем AI — так быстрее и дешевле.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>1. Служебные события</h3>
+            <p>Вход/выход участников скрываются сразу.</p>
+          </article>
+          <article class="card">
+            <h3>2. Hard-block</h3>
+            <p>Прямые оскорбления и стоп-слова без ожидания AI.</p>
+          </article>
+          <article class="card">
+            <h3>3. Security</h3>
+            <p>URL, утечки, flood, антиконкурент → review или delete.</p>
+          </article>
+          <article class="card">
+            <h3>4. AI</h3>
+            <p>Если локально чисто — семантика через модель (тариф 80 ₽).</p>
+          </article>
+          <article class="card">
+            <h3>5. Медиа</h3>
+            <p>OCR, голос, GIF — с кэшем повторов.</p>
+          </article>
+          <article class="card">
+            <h3>6. Действие</h3>
+            <p>Notify / delete / restrict / ban — по режиму группы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© 2026 MAKO Guard</div>
+      <div class="footer-links">
+        <a href="faq.html">FAQ</a>
+        <a href="pricing.html">Тарифы</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
