@@ -7,6 +7,7 @@
   <meta name="description" content="Умная модерация, антиспам, OCR, фильтры и AI-анализ для чистоты Telegram-чатов и каналов. Работает 24/7." />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="icon" href="assets/logo-icon.png" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -26,7 +27,7 @@
         <li><a href="reviews.html">Отзывы</a></li>
         <li><a href="faq.html">FAQ</a></li>
       </ul>
-      <a class="btn btn-primary" href="https://t.me/MAKO_Guard" target="_blank" rel="noopener">Открыть в Telegram</a>
+      <a class="btn btn-primary" href="https://t.me/MAKO_Guard_bot/app" target="_blank" rel="noopener">Открыть в Telegram</a>
     </div>
   </header>
 
@@ -42,7 +43,7 @@
             вашего Telegram-чата или канала. Работает 24/7.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://t.me/MAKO_Guard" target="_blank" rel="noopener">Добавить в Telegram</a>
+            <a class="btn btn-primary" href="https://t.me/MAKO_Guard_bot/app" target="_blank" rel="noopener">Добавить в Telegram</a>
             <a class="btn btn-ghost" href="features.html">Узнать больше ↓</a>
           </div>
           <div class="hero-stats">
@@ -130,7 +131,7 @@
       <div class="cta-band">
         <h2>Готовы защитить чат?</h2>
         <p>Добавьте бота администратором и выполните /security_admin в группе.</p>
-        <a class="btn btn-primary" href="https://t.me/MAKO_Guard" target="_blank" rel="noopener">Открыть MAKO Guard в Telegram</a>
+        <a class="btn btn-primary" href="https://t.me/MAKO_Guard_bot/app" target="_blank" rel="noopener">Открыть MAKO Guard в Telegram</a>
       </div>
     </div>
   </main>
@@ -146,5 +147,18 @@
       </div>
     </div>
   </footer>
+<script>
+  if (window.Telegram && Telegram.WebApp) {
+    const tg = Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    document.body.classList.add("tg-mini-app");
+    try {
+      if (tg.themeParams && tg.themeParams.bg_color) {
+        document.documentElement.style.setProperty("--bg", tg.themeParams.bg_color);
+      }
+    } catch (e) {}
+  }
+</script>
 </body>
 </html>

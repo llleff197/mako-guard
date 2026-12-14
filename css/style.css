@@ -621,3 +621,145 @@ section {
     padding-top: 2rem;
   }
 }
+
+/* ---- Mobile / Mini App fixes ---- */
+@media (max-width: 700px) {
+  .container {
+    width: min(var(--max), calc(100% - 1.25rem));
+  }
+
+  .nav {
+    gap: 0.5rem;
+    padding: 0.65rem 0;
+  }
+
+  .brand img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand span,
+  .brand {
+    font-size: 0.95rem;
+  }
+
+  .nav .btn {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .hero {
+    padding: 1.5rem 0 2.5rem;
+  }
+
+  .hero-grid {
+    gap: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.65rem;
+  }
+
+  .hero-lead {
+    font-size: 0.98rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-stats {
+    gap: 1rem 1.25rem;
+  }
+
+  .hero-stats div {
+    min-width: 0;
+    flex: 1 1 30%;
+  }
+
+  /* logo + status card: stack, no absolute overflow */
+  .hero-visual {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .hero-visual .shield {
+    width: min(280px, 88%);
+    margin: 0 auto;
+  }
+
+  .phone-card {
+    position: static !important;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  section {
+    padding: 2.25rem 0;
+  }
+
+  .cards,
+  .steps,
+  .reviews,
+  .price-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .cta-band {
+    margin: 0.5rem 0 2rem;
+    padding: 1.5rem 1rem;
+    border-radius: 18px;
+  }
+
+  .cta-band .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .site-footer {
+    padding: 1.5rem 0 2rem;
+  }
+
+  .footer-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+/* very small phones / Telegram Mini App narrow */
+@media (max-width: 380px) {
+  .nav .btn {
+    padding: 0.5rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .brand small {
+    font-size: 0.58rem;
+  }
+
+  .hero h1 {
+    font-size: 1.45rem;
+  }
+}
+
+/* Telegram Mini App: reduce sticky header jump */
+body.tg-mini-app .site-header {
+  position: sticky;
+  top: 0;
+}
