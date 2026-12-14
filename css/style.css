@@ -251,45 +251,71 @@ a:hover {
 .hero-visual {
   position: relative;
   display: flex;
+  flex-direction: column;
   justify-content: center;
+  align-items: center;
+  gap: 1rem;
 }
 
 .hero-visual .shield {
-  width: min(340px, 100%);
-  filter: drop-shadow(0 0 40px rgba(0, 180, 255, 0.35));
+  width: min(300px, 100%);
+  filter: drop-shadow(0 0 48px rgba(0, 180, 255, 0.45));
+  border-radius: 50%;
+  /* soft circle — no square corners */
+  mask-image: radial-gradient(circle at 50% 46%, #000 56%, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 56%, transparent 74%);
 }
 
 .phone-card {
-  position: absolute;
-  right: 0;
-  bottom: 8%;
-  width: min(240px, 70%);
-  background: rgba(4, 18, 36, 0.92);
+  position: static;
+  width: min(280px, 100%);
+  background: rgba(4, 18, 36, 0.88);
   border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 0.9rem 1rem;
-  box-shadow: var(--shadow);
-  font-size: 0.82rem;
+  border-radius: 18px;
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow), 0 0 40px rgba(0, 160, 255, 0.12);
+  font-size: 0.88rem;
+  backdrop-filter: blur(12px);
 }
 
 .phone-card .status {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   color: var(--ok);
   font-weight: 600;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.9rem;
 }
 
 .phone-card ul {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .phone-card li {
   color: var(--muted);
-  padding: 0.2rem 0;
+  padding: 0.35rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.88rem;
+}
+
+.phone-card li .ic {
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 180, 255, 0.12);
+  color: var(--cyan);
+  font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
 /* ---- Sections ---- */
@@ -588,6 +614,208 @@ section {
   color: var(--muted);
 }
 
+/* ---- Mobile sidebar / hamburger ---- */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 200, 255, 0.35);
+  background: rgba(4, 20, 40, 0.85);
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  z-index: 5;
+}
+
+.nav-toggle:hover {
+  border-color: var(--cyan);
+  background: rgba(0, 40, 80, 0.55);
+}
+
+.nav-toggle:active {
+  transform: scale(0.96);
+}
+
+.nav-toggle .bar {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--cyan-2);
+  border-radius: 2px;
+  position: relative;
+  box-shadow: 0 -6px 0 var(--cyan-2), 0 6px 0 var(--cyan-2);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body.sidebar-open .nav-toggle .bar {
+  background: var(--cyan-2);
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+
+body.sidebar-open .nav-toggle .bar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 2px;
+  background: var(--cyan-2);
+  border-radius: 2px;
+  transform: rotate(-90deg);
+}
+
+.sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 8, 20, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 80;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+body.sidebar-open .sidebar-backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(300px, 86vw);
+  height: 100%;
+  z-index: 90;
+  background: linear-gradient(180deg, #041428 0%, #020b18 100%);
+  border-left: 1px solid rgba(0, 200, 255, 0.2);
+  box-shadow: -20px 0 60px rgba(0, 20, 50, 0.55);
+  transform: translateX(105%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0 1.5rem;
+  overflow-y: auto;
+}
+
+body.sidebar-open .mobile-sidebar {
+  transform: translateX(0);
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1.15rem 1rem;
+  border-bottom: 1px solid rgba(0, 200, 255, 0.12);
+}
+
+.sidebar-head .brand {
+  pointer-events: none;
+}
+
+.sidebar-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 200, 255, 0.25);
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-close:hover {
+  color: var(--cyan-2);
+  border-color: var(--cyan);
+}
+
+.sidebar-links {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-links a {
+  display: block;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 1rem;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.2s ease;
+}
+
+.sidebar-links a:hover,
+.sidebar-links a.active {
+  background: rgba(0, 180, 255, 0.1);
+  color: var(--text);
+}
+
+.sidebar-links a:active {
+  transform: scale(0.98);
+}
+
+.sidebar-cta {
+  margin-top: auto;
+  padding: 1.25rem 1.15rem 0.25rem;
+}
+
+.sidebar-cta .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* stagger animation when opening */
+body.sidebar-open .sidebar-links li {
+  animation: slideInLink 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.sidebar-open .sidebar-links li:nth-child(1) { animation-delay: 0.05s; }
+body.sidebar-open .sidebar-links li:nth-child(2) { animation-delay: 0.09s; }
+body.sidebar-open .sidebar-links li:nth-child(3) { animation-delay: 0.13s; }
+body.sidebar-open .sidebar-links li:nth-child(4) { animation-delay: 0.17s; }
+body.sidebar-open .sidebar-links li:nth-child(5) { animation-delay: 0.21s; }
+body.sidebar-open .sidebar-links li:nth-child(6) { animation-delay: 0.25s; }
+
+@keyframes slideInLink {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+body.sidebar-open {
+  overflow: hidden;
+}
+
+/* desktop: keep toggle hidden */
+@media (min-width: 701px) {
+  .nav-toggle,
+  .mobile-sidebar,
+  .sidebar-backdrop {
+    display: none !important;
+  }
+}
+
+
 /* ---- Responsive ---- */
 @media (max-width: 960px) {
   .hero-grid,
@@ -601,14 +829,15 @@ section {
   }
   .phone-card {
     position: static;
-    width: 100%;
-    margin-top: 1rem;
   }
 }
 
 @media (max-width: 700px) {
   .nav-links {
     display: none;
+  }
+  .nav-toggle {
+    display: inline-flex !important;
   }
   .hero-grid,
   .price-grid,
@@ -656,6 +885,8 @@ section {
 
   .hero-grid {
     gap: 1.5rem;
+    overflow: hidden;
+    max-width: 100%;
   }
 
   .hero h1 {
@@ -685,27 +916,65 @@ section {
     flex: 1 1 30%;
   }
 
-  /* logo + status card: stack, no absolute overflow */
+  /* mobile: soft shark + glass card */
   .hero-visual {
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
     width: 100%;
-    overflow: visible;
+    overflow: hidden;
+    max-width: 100%;
   }
 
   .hero-visual .shield {
-    width: min(280px, 88%);
+    display: block;
+    width: min(200px, 58vw);
     margin: 0 auto;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 36px rgba(0, 180, 255, 0.45));
+    mask-image: radial-gradient(circle at 50% 46%, #000 54%, transparent 73%);
+    -webkit-mask-image: radial-gradient(circle at 50% 46%, #000 54%, transparent 73%);
   }
 
   .phone-card {
     position: static !important;
-    right: auto;
-    bottom: auto;
     width: 100%;
-    max-width: 320px;
+    max-width: 360px;
     margin: 0 auto;
+    padding: 1.15rem 1.2rem;
+    border-radius: 20px;
+    background: rgba(4, 18, 36, 0.82);
+    box-shadow: 0 16px 48px rgba(0, 30, 70, 0.45), 0 0 0 1px rgba(0, 200, 255, 0.18);
+  }
+
+  .phone-card .status {
+    font-size: 0.95rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .phone-card li {
+    font-size: 0.92rem;
+    padding: 0.4rem 0;
+  }
+
+  .phone-card li .ic {
+    width: 1.7rem;
+    height: 1.7rem;
+    font-size: 0.9rem;
+  }
+
+  /* header: hide wide CTA, show hamburger clearly */
+  .nav > .btn.btn-primary {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex !important;
+    margin-left: auto;
+  }
+
+  .nav {
+    gap: 0.65rem;
   }
 
   section {
@@ -757,6 +1026,8 @@ section {
     font-size: 1.45rem;
   }
 }
+
+
 
 /* Telegram Mini App: reduce sticky header jump */
 body.tg-mini-app .site-header {
