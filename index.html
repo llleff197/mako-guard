@@ -28,8 +28,34 @@
         <li><a href="faq.html">FAQ</a></li>
       </ul>
       <a class="btn btn-primary" href="https://t.me/MAKO_Guard_bot/app" target="_blank" rel="noopener">Открыть в Telegram</a>
+      <button type="button" class="nav-toggle" aria-label="Открыть меню" aria-expanded="false">
+        <span class="bar"></span>
+      </button>
     </div>
   </header>
+
+  <div class="sidebar-backdrop" aria-hidden="true"></div>
+  <aside class="mobile-sidebar" aria-hidden="true" aria-label="Меню">
+    <div class="sidebar-head">
+      <a class="brand" href="index.html">
+        <img src="assets/logo-icon.png" alt="MAKO Guard" />
+        <div>MAKO<small>GUARD</small></div>
+      </a>
+      <button type="button" class="sidebar-close" aria-label="Закрыть меню">×</button>
+    </div>
+    <ul class="sidebar-links">
+      <li><a class="active" href="index.html">Главная</a></li>
+      <li><a href="features.html">Возможности</a></li>
+      <li><a href="pricing.html">Тарифы</a></li>
+      <li><a href="how.html">Как работает</a></li>
+      <li><a href="reviews.html">Отзывы</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+    <div class="sidebar-cta">
+      <a class="btn btn-primary" href="https://t.me/MAKO_Guard_bot/app" target="_blank" rel="noopener">Открыть в Telegram</a>
+    </div>
+  </aside>
+
 
   <main>
     <section class="hero">
@@ -57,10 +83,10 @@
           <div class="phone-card">
             <div class="status">● MAKO Guard online</div>
             <ul>
-              <li>🛡 Модерация активна</li>
-              <li>⚡ Спам-фильтр включён</li>
-              <li>🤖 AI-анализ включён</li>
-              <li>📄 OCR включён</li>
+              <li><span class="ic" aria-hidden="true">🛡</span> Модерация активна</li>
+              <li><span class="ic" aria-hidden="true">⚡</span> Спам-фильтр включён</li>
+              <li><span class="ic" aria-hidden="true">🤖</span> AI-анализ включён</li>
+              <li><span class="ic" aria-hidden="true">📄</span> OCR включён</li>
             </ul>
           </div>
         </div>
@@ -127,6 +153,83 @@
       </div>
     </section>
 
+
+    <section id="pricing-preview">
+      <div class="container">
+        <h2 class="section-title">Тарифы</h2>
+        <p class="section-sub">Цена за одну группу в месяц. Модули можно комбинировать. Без автосписаний.</p>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Гибрид</h3>
+            <div class="price">60 ₽ <span>/ мес</span></div>
+            <ul>
+              <li>Стоп-слова и оскорбления</li>
+              <li>OCR / медиа / голос</li>
+              <li>Базовый security URL</li>
+              <li>Режимы auto / semi / manual</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://t.me/MAKO_Guard_bot/app" target="_blank" rel="noopener">Подключить</a>
+          </article>
+          <article class="price-card featured">
+            <span class="tag">Популярный</span>
+            <h3>AI-антиспам</h3>
+            <div class="price">80 ₽ <span>/ мес</span></div>
+            <ul>
+              <li>Всё из Гибрида</li>
+              <li>AI-классификация текста</li>
+              <li>Spam / toxic / phishing / scam</li>
+              <li>Кэш ответов AI (LRU-K)</li>
+            </ul>
+            <a class="btn btn-primary" href="https://t.me/MAKO_Guard_bot/app" target="_blank" rel="noopener">Подключить</a>
+          </article>
+          <article class="price-card">
+            <h3>Антиконкурент</h3>
+            <div class="price">90 ₽ <span>/ мес</span></div>
+            <ul>
+              <li>Поиск переманивания клиентов</li>
+              <li>Скрытая реклама услуг</li>
+              <li>Локальные сигналы + AI</li>
+              <li>Включается отдельно на группу</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://t.me/MAKO_Guard_bot/app" target="_blank" rel="noopener">Подключить</a>
+          </article>
+          <article class="price-card">
+            <h3>Security</h3>
+            <div class="price">модуль</div>
+            <ul>
+              <li>Phishing / malicious links</li>
+              <li>Утечки API-ключей и JWT</li>
+              <li>Whitelist / blacklist доменов</li>
+              <li>Критические утечки — auto-delete</li>
+            </ul>
+            <a class="btn btn-ghost" href="https://t.me/MAKO_Guard_bot/app" target="_blank" rel="noopener">Подключить</a>
+          </article>
+        </div>
+        <p class="section-sub" style="margin-top:1.5rem"><a href="pricing.html">Подробнее о тарифах →</a></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Как у конкурентов по рынку</h2>
+        <p class="section-sub">Ориентир по смыслу тарифов: от простых стоп-слов к AI и антиконкуренту.</p>
+        <div class="cards">
+          <article class="card">
+            <h3>Без автосписаний</h3>
+            <p>Платите за период осознанно. Нет скрытых подписок «в фоне».</p>
+          </article>
+          <article class="card">
+            <h3>Тестовый период</h3>
+            <p>Можно обкатать правила группы до оплаты — в тестовом режиме без жёстких банов.</p>
+          </article>
+          <article class="card">
+            <h3>Одна цена — одна группа</h3>
+            <p>Прозрачная модель: стоимость указана за одну группу.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <div class="container">
       <div class="cta-band">
         <h2>Готовы защитить чат?</h2>
@@ -147,18 +250,7 @@
       </div>
     </div>
   </footer>
-<script>
-  if (window.Telegram && Telegram.WebApp) {
-    const tg = Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-    document.body.classList.add("tg-mini-app");
-    try {
-      if (tg.themeParams && tg.themeParams.bg_color) {
-        document.documentElement.style.setProperty("--bg", tg.themeParams.bg_color);
-      }
-    } catch (e) {}
-  }
-</script>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
