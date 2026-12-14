@@ -1,149 +1,278 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MAKO Guard — AI-модератор для Telegram</title>
-  <meta name="description" content="Умная модерация, антиспам, OCR, фильтры и AI-анализ для чистоты Telegram-чатов и каналов. Работает 24/7." />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="assets/logo-icon.png" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAKO Guard — Официальный канал</title>
+  <meta name="description" content="Официальный Telegram-канал MAKO Guard">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #141a2a;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    /* Hero */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 60px 0;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(59, 130, 246, 0.25);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+
+    /* CTA Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 16px 32px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.45);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* Secondary link */
+    .tg-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .tg-link:hover {
+      color: #60a5fa;
+    }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 64px;
+      text-align: left;
+    }
+
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .feature h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .btn {
+        width: 100%;
+        padding: 18px 24px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="index.html">
-        <img src="assets/logo-icon.png" alt="MAKO Guard" />
-        <div>
-          MAKO
-          <small>GUARD</small>
-        </div>
-      </a>
-      <ul class="nav-links">
-        <li><a class="active" href="index.html">Главная</a></li>
-        <li><a href="features.html">Возможности</a></li>
-        <li><a href="pricing.html">Тарифы</a></li>
-        <li><a href="how.html">Как работает</a></li>
-        <li><a href="reviews.html">Отзывы</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-      </ul>
-      <a class="btn btn-primary" href="https://t.me/" target="_blank" rel="noopener">Открыть в Telegram</a>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">🛡️</div>
+        <span>MAKO Guard</span>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="container hero-grid">
-        <div>
-          <div class="badge">● AI-модератор для Telegram-сообществ</div>
-          <h1>MAKO Guard — <em>защита вашего сообщества</em></h1>
-          <p class="hero-lead">
-            Умная модерация, антиспам, фильтры и AI-анализ для чистоты и безопасности
-            вашего Telegram-чата или канала. Работает 24/7.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://t.me/" target="_blank" rel="noopener">Добавить в Telegram</a>
-            <a class="btn btn-ghost" href="features.html">Узнать больше ↓</a>
-          </div>
-          <div class="hero-stats">
-            <div><strong>Быстро</strong><span>подключается</span></div>
-            <div><strong>24/7</strong><span>работает без пауз</span></div>
-            <div><strong>RU</strong><span>поддержка на русском</span></div>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <img class="shield" src="assets/logo-shield.png" alt="Логотип MAKO Guard" />
-          <div class="phone-card">
-            <div class="status">● MAKO Guard online</div>
-            <ul>
-              <li>🛡 Модерация активна</li>
-              <li>⚡ Спам-фильтр включён</li>
-              <li>🤖 AI-анализ включён</li>
-              <li>📄 OCR включён</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <h2 class="section-title">Что закрывает MAKO Guard</h2>
-        <p class="section-sub">Один бот вместо зоопарка отдельных утилит — текст, медиа, ссылки и AI.</p>
-        <div class="cards">
-          <article class="card">
-            <div class="icon">🛡</div>
-            <h3>Мат и оскорбления</h3>
-            <p>Локальный словарь, обфускация, fuzzy-проверка, прямые оскорбления до AI.</p>
-          </article>
-          <article class="card">
-            <div class="icon">🔗</div>
-            <h3>Фишинг и ссылки</h3>
-            <p>URL Security, shorteners, typosquatting, утечки токенов и ключей.</p>
-          </article>
-          <article class="card">
-            <div class="icon">🖼</div>
-            <h3>OCR и медиа</h3>
-            <p>Текст на картинках, GIF, Animation, голосовые и кружки.</p>
-          </article>
-          <article class="card">
-            <div class="icon">🤖</div>
-            <h3>AI-антиспам</h3>
-            <p>Семантика: spam, toxic, scam, social engineering, anti-competitor.</p>
-          </article>
-          <article class="card">
-            <div class="icon">👤</div>
-            <h3>Admin Review</h3>
-            <p>Подозрительное — админу в ЛС с кнопками «Удалить» / «Оставить».</p>
-          </article>
-          <article class="card">
-            <div class="icon">⚙️</div>
-            <h3>Режимы и тарифы</h3>
-            <p>Авто / полуавто / ручной. Модули 60 ₽, 80 ₽, 90 ₽ и Security.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <h2 class="section-title">Почему MAKO</h2>
-        <p class="section-sub">Как у зрелых антиспам-решений, но с единым продуктом и вашим брендом.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>Невидимка</h3>
-            <p>Участникам не нужно запускать бота — он сам следит за чатом.</p>
-          </article>
-          <article class="card">
-            <h3>Гибкие режимы</h3>
-            <p>От мягкого notify до delete / restrict / ban — под правила сообщества.</p>
-          </article>
-          <article class="card">
-            <h3>Тест без сюрпризов</h3>
-            <p>Можно начать в безопасном режиме: удаление + предупреждение, без банов.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <div class="container">
-      <div class="cta-band">
-        <h2>Готовы защитить чат?</h2>
-        <p>Добавьте бота администратором и выполните /security_admin в группе.</p>
-        <a class="btn btn-primary" href="https://t.me/" target="_blank" rel="noopener">Открыть MAKO Guard в Telegram</a>
+      <div class="hero">
+        <div class="badge">
+          <span>●</span> Официальный канал
+        </div>
+
+        <h1>MAKO Guard</h1>
+        <p class="subtitle">
+          Присоединяйтесь к нашему публичному Telegram-каналу — новости, обновления и общение в одном месте.
+        </p>
+
+        <!-- Главная кнопка -->
+        <a href="https://t.me/MAKO_Guard" class="btn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+          </svg>
+          Перейти в Telegram-канал
+        </a>
+
+        <a href="https://t.me/MAKO_Guard" class="tg-link" target="_blank" rel="noopener noreferrer">
+          t.me/MAKO_Guard · @MAKO_Guard
+        </a>
+
+        <div class="features">
+          <div class="feature">
+            <h3>📢 Анонсы</h3>
+            <p>Свежие новости и обновления проекта первыми</p>
+          </div>
+          <div class="feature">
+            <h3>💬 Общение</h3>
+            <p>Публичный канал для всех участников сообщества</p>
+          </div>
+          <div class="feature">
+            <h3>🔒 Открыто</h3>
+            <p>Бесплатный доступ — просто подпишитесь</p>
+          </div>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-row">
-      <div>© 2026 MAKO Guard</div>
-      <div class="footer-links">
-        <a href="features.html">Возможности</a>
-        <a href="pricing.html">Тарифы</a>
-        <a href="faq.html">FAQ</a>
-        <a href="https://t.me/" target="_blank" rel="noopener">Поддержка</a>
-      </div>
+  <footer>
+    <div class="container">
+      <p>
+        Официальный канал:
+        <a href="https://t.me/MAKO_Guard" target="_blank" rel="noopener noreferrer">@MAKO_Guard</a>
+        ·
+        <a href="https://t.me/MAKO_Guard" target="_blank" rel="noopener noreferrer">t.me/MAKO_Guard</a>
+      </p>
     </div>
   </footer>
 </body>
